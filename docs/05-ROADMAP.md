@@ -26,7 +26,7 @@
 | Phase 8.5 — GitHub Marketplace Action & Distribution | Completed | `v1.6.0` | 2026-05-25 |
 | Review Remediation Release | Released | `v1.7.0` | 2026-07-20 |
 | Phase 9 — Detection Accuracy & FP Reduction | Completed | `v1.8.0` | 2026-08-11 |
-| Security Maintenance Release | Released | `v1.8.3` | 2026-11-12 |
+| Security Maintenance Release | Released | `v1.8.4` | 2026-12-11 |
 | Phase 10 — Detector Library Expansion | Planned | `v1.9.0` | — |
 | Phase 11 — Verification Depth & Credential Impact | Planned | `v1.10.0` | — |
 | Phase 12 — Source Expansion (Confluence/Jira, org-scale) | Planned | `v1.11.0` | — |
@@ -34,6 +34,11 @@
 | Phase 14 — Honeytokens | Planned | `v1.13.0` | — |
 
 > **Prioritization note (v7.0):** the planned sequence is re-ordered so the work that most strengthens the core promise — accurate, verified, low-noise findings — comes first. Detection accuracy and false-positive reduction (Phase 9, completed in `v1.8.0`), broader coverage of high-blast-radius credential types (Phase 10), and deeper verification with credential-impact insight (Phase 11) precede new scan sources (Phase 12) and the inventory/honeytoken platform features (Phases 13–14). Rationale is detailed in [Planned Work — Prioritization](#planned-work--prioritization).
+
+### v1.8.4 Highlights
+
+- **Security maintenance** — Go 1.27.5 and updated network dependencies address current Go security advisories. AWS verification enforces its one-request budget even on retryable responses.
+- **Dependency and tooling updates** — refresh the AWS and Google Cloud SDKs, Git and Slack libraries, VS Code tooling, and GitHub Actions.
 
 ### v1.8.3 Highlights
 

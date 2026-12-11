@@ -28,7 +28,7 @@ go install github.com/HodeTech/leakwatch@latest
 The binary is placed in `$(go env GOPATH)/bin`. Make sure that directory is on your `PATH`.
 
 :::note
-`go install` always fetches the latest tagged release. To pin a specific version, replace `@latest` with the current release tag, `@v1.8.3`.
+`go install` always fetches the latest tagged release. To pin a specific version, replace `@latest` with the current release tag, `@v1.8.4`.
 :::
 
 ## Docker
@@ -47,7 +47,7 @@ Available tags:
 | Tag | Description |
 |-----|-------------|
 | `:latest` | Most recent release |
-| `:1.8.3` | Exact current-release pin |
+| `:1.8.4` | Exact current-release pin |
 | `:v1.8` | Current minor-version pin (tracks patch releases) |
 
 Mount the directory you want to scan to `/scan` inside the container. Flags and options work identically to the native binary — see [CLI Reference](#/reference/cli-reference) for the full list.
@@ -58,6 +58,7 @@ For Docker-specific usage patterns, including scanning remote Git repositories a
 
 ### Verifying the image signature
 
+<!-- leakwatch-version: historical v1.8.3 -->
 Release images are signed keyless with [Sigstore/cosign](https://github.com/sigstore/cosign). From v1.8.3 onwards the signature covers the multi-arch manifest list that `:latest`, the exact-version tag, and the minor-version tag all resolve to, so you can verify the reference you actually pull:
 
 ```bash
@@ -76,7 +77,7 @@ Every release publishes archives for all supported platforms on the [GitHub Rele
 
 **Supported platforms:** Linux, macOS, and Windows on amd64 and arm64.
 
-Archive names follow the pattern `leakwatch_<VERSION>_<OS>_<ARCH>.tar.gz` (`.zip` on Windows), where `<VERSION>` has no leading `v` (for example `1.8.3`), `<OS>` is `linux`, `darwin`, or `windows`, and `<ARCH>` is `amd64` or `arm64`. Release assets always carry the version in their name, so a `latest/download/...` URL needs the current version spelled out too; the commands below pin it explicitly.
+Archive names follow the pattern `leakwatch_<VERSION>_<OS>_<ARCH>.tar.gz` (`.zip` on Windows), where `<VERSION>` has no leading `v` (for example `1.8.4`), `<OS>` is `linux`, `darwin`, or `windows`, and `<ARCH>` is `amd64` or `arm64`. Release assets always carry the version in their name, so a `latest/download/...` URL needs the current version spelled out too; the commands below pin it explicitly.
 
 The commands below cover Linux and macOS and share shell variables, so run them in the same terminal session. On Windows, download the `.zip` archive (`leakwatch_<VERSION>_windows_<ARCH>.zip`) from the Releases page and verify it against `checksums.txt` and `checksums.txt.bundle` in the same way.
 
@@ -85,7 +86,7 @@ The commands below cover Linux and macOS and share shell variables, so run them 
 Set `OS` and `ARCH` to match your platform (the example is Linux amd64):
 
 ```bash
-LEAKWATCH_VERSION=v1.8.3
+LEAKWATCH_VERSION=v1.8.4
 OS=linux      # linux or darwin
 ARCH=amd64    # amd64 or arm64
 ARCHIVE="leakwatch_${LEAKWATCH_VERSION#v}_${OS}_${ARCH}.tar.gz"
@@ -130,7 +131,7 @@ leakwatch version
 Expected output:
 
 ```text
-leakwatch 1.8.3 (commit: 1a2b3c4, built: 2026-11-12T12:00:00Z)
+leakwatch 1.8.4 (commit: 1a2b3c4, built: 2026-12-11T12:00:00Z)
 ```
 
 If the command is not found, check that the install directory is on your `PATH`.

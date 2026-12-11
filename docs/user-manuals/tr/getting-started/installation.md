@@ -28,7 +28,7 @@ go install github.com/HodeTech/leakwatch@latest
 İkili dosya `$(go env GOPATH)/bin` dizinine yerleştirilir. Bu dizinin `PATH` değişkeninde olduğundan emin olun.
 
 :::note
-`go install` her zaman en son etiketli sürümü getirir. Belirli bir sürüme sabitlemek için `@latest` yerine güncel sürüm etiketi olan `@v1.8.3` değerini kullanın.
+`go install` her zaman en son etiketli sürümü getirir. Belirli bir sürüme sabitlemek için `@latest` yerine güncel sürüm etiketi olan `@v1.8.4` değerini kullanın.
 :::
 
 ## Docker
@@ -47,7 +47,7 @@ Kullanılabilir etiketler:
 | Etiket | Açıklama |
 |--------|----------|
 | `:latest` | En son sürüm |
-| `:1.8.3` | Güncel sürüme tam sabitleme |
+| `:1.8.4` | Güncel sürüme tam sabitleme |
 | `:v1.8` | Güncel küçük sürüme sabitleme (yama sürümlerini takip eder) |
 
 Taramak istediğiniz dizini konteyner içindeki `/scan` dizinine bağlayın. Bayraklar ve seçenekler yerel ikili dosyayla tamamen aynı şekilde çalışır — tam liste için [CLI Referansı](#/reference/cli-reference) sayfasına bakın.
@@ -58,6 +58,7 @@ Uzak Git depolarını tarama ve kimlik bilgilerini güvenli biçimde geçirme da
 
 ### İmaj imzasını doğrulama
 
+<!-- leakwatch-version: historical v1.8.3 -->
 Sürüm imajları [Sigstore/cosign](https://github.com/sigstore/cosign) ile anahtarsız imzalanır. v1.8.3 ve sonrasında imza; `:latest`, tam sürüm etiketi ve küçük sürüm etiketinin hepsinin çözümlendiği çok mimarili manifest listesini kapsar; böylece gerçekten çektiğiniz referansı doğrulayabilirsiniz:
 
 ```bash
@@ -76,7 +77,7 @@ Her sürüm, desteklenen tüm platformlar için [GitHub Releases](https://github
 
 **Desteklenen platformlar:** amd64 ve arm64 mimarilerinde Linux, macOS ve Windows.
 
-Arşiv adları `leakwatch_<SÜRÜM>_<OS>_<ARCH>.tar.gz` kalıbını izler (Windows'ta `.zip`); `<SÜRÜM>` başında `v` olmadan yazılır (örneğin `1.8.3`), `<OS>` değeri `linux`, `darwin` veya `windows`, `<ARCH>` değeri ise `amd64` veya `arm64` olabilir. Sürüm varlıklarının adında her zaman sürüm numarası bulunur; bu yüzden `latest/download/...` biçimli bir URL'de de güncel sürümü açıkça yazmanız gerekir. Aşağıdaki komutlar sürümü açıkça sabitler.
+Arşiv adları `leakwatch_<SÜRÜM>_<OS>_<ARCH>.tar.gz` kalıbını izler (Windows'ta `.zip`); `<SÜRÜM>` başında `v` olmadan yazılır (örneğin `1.8.4`), `<OS>` değeri `linux`, `darwin` veya `windows`, `<ARCH>` değeri ise `amd64` veya `arm64` olabilir. Sürüm varlıklarının adında her zaman sürüm numarası bulunur; bu yüzden `latest/download/...` biçimli bir URL'de de güncel sürümü açıkça yazmanız gerekir. Aşağıdaki komutlar sürümü açıkça sabitler.
 
 Aşağıdaki komutlar Linux ve macOS içindir ve kabuk değişkenlerini paylaşır; bu yüzden aynı terminal oturumunda çalıştırın. Windows'ta `.zip` arşivini (`leakwatch_<SÜRÜM>_windows_<ARCH>.zip`) Releases sayfasından indirin ve `checksums.txt` ile `checksums.txt.bundle` dosyalarına karşı aynı şekilde doğrulayın.
 
@@ -85,7 +86,7 @@ Aşağıdaki komutlar Linux ve macOS içindir ve kabuk değişkenlerini paylaş�
 `OS` ve `ARCH` değerlerini platformunuza göre ayarlayın (örnek Linux amd64'tür):
 
 ```bash
-LEAKWATCH_VERSION=v1.8.3
+LEAKWATCH_VERSION=v1.8.4
 OS=linux      # linux veya darwin
 ARCH=amd64    # amd64 veya arm64
 ARCHIVE="leakwatch_${LEAKWATCH_VERSION#v}_${OS}_${ARCH}.tar.gz"
@@ -130,7 +131,7 @@ leakwatch version
 Beklenen çıktı:
 
 ```text
-leakwatch 1.8.3 (commit: 1a2b3c4, built: 2026-11-12T12:00:00Z)
+leakwatch 1.8.4 (commit: 1a2b3c4, built: 2026-12-11T12:00:00Z)
 ```
 
 Komut bulunamazsa kurulum dizininin `PATH` değişkeninde olup olmadığını kontrol edin.
