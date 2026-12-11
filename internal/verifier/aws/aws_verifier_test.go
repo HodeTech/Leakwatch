@@ -104,7 +104,7 @@ func TestVerifyWithRequestGate_AdmitsOnlyActualSTSCall(t *testing.T) {
 	})
 }
 
-func TestVerifyWithRequestGate_DoesNotRetrySDKRequests(t *testing.T) {
+func TestVerifyWithRequestGate_RetryableHTTPResponse_DoesNotRetrySDKRequests(t *testing.T) {
 	for _, status := range []int{http.StatusTooManyRequests, http.StatusInternalServerError} {
 		t.Run(http.StatusText(status), func(t *testing.T) {
 			var requests atomic.Int32
