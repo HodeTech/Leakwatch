@@ -361,7 +361,7 @@ runs:
 
     - name: Upload SARIF
       if: always() && inputs.sarif-upload == 'true' && inputs.format == 'sarif'
-      # github/codeql-action/upload-sarif@v4.39.3 (SHA-pinned: this runs inside
+      # github/codeql-action/upload-sarif@v4.39.5 (SHA-pinned: this runs inside
       # consumers' repositories, so the floating tag is the most important to pin).
       uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934
       with:
