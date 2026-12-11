@@ -67,7 +67,7 @@ docker run --rm \
   scan image registry.example.com/my-app:v2.3.0
 ```
 
-Özel kayıt defterleri için kimlik bilgilerini, kayıt defterinizin desteklediği standart ortam değişkenleri aracılığıyla geçirin (örneğin, bağlı bir kimlik bilgisi dosyasına işaret eden `DOCKER_CONFIG`).
+Özel kayıt defterleri için Docker’ın `config.json` dosyasını içeren dizini konteynere bağlayın ve `DOCKER_CONFIG` değerini konteyner içindeki bu dizine ayarlayın.
 
 ## Yapılandırma dosyası geçirme
 

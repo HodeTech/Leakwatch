@@ -26,6 +26,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   passing the verification engine's rate limit.
 - **Provider reference audit** — allow GitHub's official `blog.github.com`
   redirect when checking the GitHub token documentation.
+- **Private registry documentation** — describe `DOCKER_CONFIG` as the
+  directory containing Docker’s `config.json`, rather than a file path.
 
 - **Installation manual (EN/TR)** — the archive-name example still showed the
   previous release (`1.8.2`) as its example version after v1.8.3.

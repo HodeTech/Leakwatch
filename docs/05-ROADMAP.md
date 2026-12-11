@@ -832,6 +832,7 @@ Source packages (no formal standard, but visible gaps):
 | `v1.8.1` | Maintenance | Go 1.27.3 toolchain, patched dependencies, release-pipeline hardening | 2026-11-06 |
 | `v1.8.2` | Maintenance | Go 1.27.4 toolchain, zstd decoder fix, current dependencies and release-pipeline actions | 2026-11-12 |
 | `v1.8.3` | Maintenance | Signed multi-arch images, corrected install instructions, Node 24 artifact actions | 2026-11-12 |
+| `v1.8.4` | Maintenance | Patched Go and network dependencies, bounded AWS verification, refreshed tooling | 2026-12-11 |
 | `v1.9.0` | Phase 10 | Detector library expansion | — |
 | `v1.10.0` | Phase 11 | Verification depth & credential impact | — |
 | `v1.11.0` | Phase 12 | Source expansion (Confluence/Jira, org-scale) | — |

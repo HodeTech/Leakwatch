@@ -67,7 +67,7 @@ docker run --rm \
   scan image registry.example.com/my-app:v2.3.0
 ```
 
-For private registries, pass the credentials as environment variables consumed by the registry client (for example, `DOCKER_CONFIG` pointing to a mounted credentials file, or the standard registry environment variables your registry supports).
+For private registries, mount the directory containing Docker’s `config.json` into the container and set `DOCKER_CONFIG` to the mounted directory.
 
 ## Passing a configuration file
 
