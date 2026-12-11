@@ -29,6 +29,7 @@ var officialProviderDocumentationHosts = map[string]struct{}{
 	"docs.slack.dev":     {},
 	"docs.snyk.io":       {},
 	"github.blog":        {},
+	"blog.github.com":    {},
 	"grafana.com":        {},
 	"shopify.dev":        {},
 	"supabase.com":       {},
@@ -52,6 +53,8 @@ func TestVerificationCapabilities_ReferencesUseOfficialProviderHosts(t *testing.
 	}
 	assert.False(t, isOfficialProviderDocumentationURL("https://docs.gitlab.com.attacker.example/api/users/"))
 	assert.False(t, isOfficialProviderDocumentationURL("http://docs.gitlab.com/api/users/"))
+	assert.True(t, isOfficialProviderDocumentationURL("https://blog.github.com/changelog/"))
+	assert.False(t, isOfficialProviderDocumentationURL("https://blog.github.com.attacker.example/changelog/"))
 }
 
 func TestVerificationCapabilities_CriticalReferencesMatchImplementedEndpoints(t *testing.T) {
