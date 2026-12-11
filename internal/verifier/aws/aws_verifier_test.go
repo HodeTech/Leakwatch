@@ -4,6 +4,9 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"sync/atomic"
 	"testing"
 
 	"github.com/aws/aws-sdk-go-v2/aws"
@@ -99,6 +102,33 @@ func TestVerifyWithRequestGate_AdmitsOnlyActualSTSCall(t *testing.T) {
 		assert.Equal(t, "admission rejected", result.Message)
 		assert.Zero(t, mock.calls)
 	})
+}
+
+func TestVerifyWithRequestGate_DoesNotRetrySDKRequests(t *testing.T) {
+	for _, status := range []int{http.StatusTooManyRequests, http.StatusInternalServerError} {
+		t.Run(http.StatusText(status), func(t *testing.T) {
+			var requests atomic.Int32
+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+				requests.Add(1)
+				w.WriteHeader(status)
+			}))
+			defer server.Close()
+
+			raw := detector.RawFinding{Raw: []byte("example-key"), RawV2: []byte("example-secret")}
+			client := newSTSClient(raw, func(options *sts.Options) {
+				options.BaseEndpoint = aws.String(server.URL)
+				options.HTTPClient = server.Client()
+			})
+			gateCalls := 0
+			result := (&Verifier{client: client}).VerifyWithRequestGate(t.Context(), raw, func() *finding.VerificationResult {
+				gateCalls++
+				return nil
+			})
+			assert.Equal(t, finding.StatusVerifyError, result.Status)
+			assert.Equal(t, int32(1), requests.Load())
+			assert.Equal(t, 1, gateCalls)
+		})
+	}
 }
 
 func TestVerify_Type_ReturnsCorrectID(t *testing.T) {

@@ -44,7 +44,7 @@
 
 ### v1.8.2 Highlights
 
-- **Patched Go toolchain and zstd decoder** — builds, CI, release binaries, and the Docker image use Go 1.27.4 (GO-2026-6859), and `klauspost/compress` v1.20.2 fixes a zstd panic reachable through container-layer decompression (GO-2026-6865). Building from source requires Go 1.27.4 or later
+- **Patched Go toolchain and zstd decoder** — builds, CI, release binaries, and the Docker image use Go 1.27.5 (including GO-2026-6859 and later security fixes), and `klauspost/compress` v1.20.2 fixes a zstd panic reachable through container-layer decompression (GO-2026-6865). Building from source requires Go 1.27.5 or later
 - **Current dependencies** — AWS SDK for Go v2, `google.golang.org/api` with gRPC v1.85.0, and `slack-go/slack` v0.35.0
 - **CodeQL Action v4 for SARIF upload** — the GitHub Action no longer depends on the CodeQL Action v3 line that is being deprecated
 - **Verified release pipeline** — GoReleaser, cosign, syft, and the artifact actions moved to current majors after a snapshot dry run
