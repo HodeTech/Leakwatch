@@ -67,7 +67,17 @@ docker run --rm \
   scan image registry.example.com/my-app:v2.3.0
 ```
 
-For private registries, mount the directory containing Docker’s `config.json` into the container and set `DOCKER_CONFIG` to the mounted directory.
+For a private registry, prepare a dedicated Docker `config.json` with an `auths` entry for the registry. The release image does not include Docker credential helpers or their stores, so a `credsStore` or registry-specific `credHelpers` entry alone is insufficient. Treat this file as a secret: restrict access and do not commit it.
+
+Make the directory and `config.json` readable by the image’s non-root `leakwatch` user, using the appropriate host/container UID mapping and restrictive permissions. Mount the directory read-only and point `DOCKER_CONFIG` at the mounted directory:
+
+```bash
+docker run --rm \
+  -v /path/to/docker-config:/config/docker:ro \
+  -e DOCKER_CONFIG=/config/docker \
+  ghcr.io/hodetech/leakwatch:latest \
+  scan image registry.example.com/my-app:v2.3.0
+```
 
 ## Passing a configuration file
 
