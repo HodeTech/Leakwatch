@@ -73,18 +73,6 @@ jobs:
         env:
           CGO_ENABLED: '0'
 
-  # Preserve the existing required-check context while branch protection is migrated.
-  legacy-test-status:
-    name: test (1.27.4)
-    needs: test
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - name: Require the current Go test job to pass
-        env:
-          TEST_RESULT: ${{ needs.test.result }}
-        run: test "$TEST_RESULT" = success
-
   lint:
     runs-on: ubuntu-latest
     steps:
