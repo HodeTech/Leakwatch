@@ -16,7 +16,7 @@ ghcr.io/hodetech/leakwatch
 | Tag | Description |
 |-----|-------------|
 | `:latest` | Most recent release |
-| `:1.8.3` | Exact current-release pin |
+| `:1.8.4` | Exact current-release pin |
 | `:v1.8` | Current minor-version pin (tracks patch releases) |
 
 The image is based on Alpine, runs as the non-root user `leakwatch`, uses `/scan` as the working directory, and has `leakwatch` as its entrypoint.
@@ -67,7 +67,17 @@ docker run --rm \
   scan image registry.example.com/my-app:v2.3.0
 ```
 
-For private registries, pass the credentials as environment variables consumed by the registry client (for example, `DOCKER_CONFIG` pointing to a mounted credentials file, or the standard registry environment variables your registry supports).
+For a private registry, prepare a dedicated Docker `config.json` with an `auths` entry for the registry. Omit `credsStore` and any `credHelpers` entry for that registry from this dedicated config: they take precedence over `auths`, and the release image does not include Docker credential helpers or their stores. Treat this file as a secret: restrict access and do not commit it.
+
+Make the directory and `config.json` readable by the image’s non-root `leakwatch` user, using the appropriate host/container UID mapping and restrictive permissions. Mount the directory read-only and point `DOCKER_CONFIG` at the mounted directory:
+
+```bash
+docker run --rm \
+  -v /path/to/docker-config:/config/docker:ro \
+  -e DOCKER_CONFIG=/config/docker \
+  ghcr.io/hodetech/leakwatch:latest \
+  scan image registry.example.com/my-app:v2.3.0
+```
 
 ## Passing a configuration file
 

@@ -7,13 +7,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [v1.8.4] - 2026-12-12
+
+### Security
+
+- **Patched Go toolchain and network libraries** — build and CI now use Go
+  1.27.5, and `golang.org/x/net` is updated to v0.64.0. The Docker builder
+  uses the corresponding pinned Go image. Building from source requires Go
+  1.27.5 or later.
+- **VS Code development dependencies** — refresh vulnerable transitive
+  packages and override the packaging tool's `minimatch` dependency to a
+  patched version. The VSIX does not bundle these development dependencies.
+
 ### Fixed
+
+- **AWS verification request budget** — disable internal AWS SDK retries for
+  the STS verifier so retryable responses cannot send extra requests without
+  passing the verification engine's rate limit.
+- **Provider reference audit** — allow GitHub's official `blog.github.com`
+  redirect when checking the GitHub token documentation.
+- **Private registry documentation** — describe `DOCKER_CONFIG` as the
+  directory containing Docker’s `config.json`, rather than a file path.
 
 - **Installation manual (EN/TR)** — the archive-name example still showed the
   previous release (`1.8.2`) as its example version after v1.8.3.
 
 ### Changed
 
+- **Dependencies and CI** — update AWS and Google Cloud SDKs, go-git,
+  slack-go, VS Code build tools, and pinned GitHub Actions.
 - **Documentation contract test catches stale previous-release mentions** —
   the release-pin test only recognizes pins in known contexts (an action
   input, a pre-commit `rev`, an image tag), so a stale version in free prose or

@@ -81,10 +81,10 @@ You can download the binary suitable for your platform from the GitHub Releases 
 ```bash
 # Release archives follow the naming pattern (no "v" prefix, lowercase OS/arch):
 #   leakwatch_<version>_<os>_<arch>.tar.gz
-# Examples (for release v1.8.3):
-#   leakwatch_1.8.3_linux_amd64.tar.gz
-#   leakwatch_1.8.3_darwin_arm64.tar.gz
-#   leakwatch_1.8.3_windows_amd64.zip
+# Examples (for release v1.8.4):
+#   leakwatch_1.8.4_linux_amd64.tar.gz
+#   leakwatch_1.8.4_darwin_arm64.tar.gz
+#   leakwatch_1.8.4_windows_amd64.zip
 #
 # Download the archive for your platform from the Releases page:
 # https://github.com/HodeTech/Leakwatch/releases/latest
@@ -93,7 +93,7 @@ You can download the binary suitable for your platform from the GitHub Releases 
 # steps in the installation manual instead of piping the download straight into tar.
 #
 # Example for Linux amd64. The release tag keeps its "v"; the archive name does not.
-LEAKWATCH_VERSION=v1.8.3
+LEAKWATCH_VERSION=v1.8.4
 ARCHIVE="leakwatch_${LEAKWATCH_VERSION#v}_linux_amd64.tar.gz"
 curl -sSfLO "https://github.com/HodeTech/Leakwatch/releases/download/${LEAKWATCH_VERSION}/${ARCHIVE}"
 # (verify "${ARCHIVE}" here, as described in the installation manual)
@@ -124,7 +124,7 @@ leakwatch version
 Expected output:
 
 ```
-leakwatch 1.8.3 (commit: 1a2b3c4, built: 2026-11-12T12:00:00Z)
+leakwatch 1.8.4 (commit: 1a2b3c4, built: 2026-12-12T12:00:00Z)
 ```
 
 ---

@@ -16,7 +16,7 @@ ghcr.io/hodetech/leakwatch
 | Etiket | Açıklama |
 |--------|----------|
 | `:latest` | En son sürüm |
-| `:1.8.3` | Güncel sürüme tam sabitleme |
+| `:1.8.4` | Güncel sürüme tam sabitleme |
 | `:v1.8` | Güncel küçük sürüme sabitleme (yama sürümlerini takip eder) |
 
 İmaj Alpine tabanlıdır, root olmayan `leakwatch` kullanıcısı olarak çalışır, çalışma dizini olarak `/scan` kullanır ve giriş noktası olarak `leakwatch`'ı ayarlar.
@@ -67,7 +67,17 @@ docker run --rm \
   scan image registry.example.com/my-app:v2.3.0
 ```
 
-Özel kayıt defterleri için kimlik bilgilerini, kayıt defterinizin desteklediği standart ortam değişkenleri aracılığıyla geçirin (örneğin, bağlı bir kimlik bilgisi dosyasına işaret eden `DOCKER_CONFIG`).
+Özel kayıt defteri için, kayıt defterine ait bir `auths` girdisi içeren ayrı bir Docker `config.json` dosyası hazırlayın. Bu özel yapılandırmadan `credsStore` ayarını ve bu kayıt defterine ait `credHelpers` girdisini çıkarın: bunlar `auths` girdisine göre önceliklidir ve sürüm imajı Docker kimlik bilgisi yardımcılarını veya bunların depolarını içermez. Bu dosyayı gizli bilgi olarak koruyun: erişimi sınırlandırın ve dosyayı depoya eklemeyin.
+
+Uygun ana makine/konteyner UID eşlemesi ve kısıtlı izinler kullanarak dizinin ve `config.json` dosyasının imajdaki root olmayan `leakwatch` kullanıcısı tarafından okunabilmesini sağlayın. Dizini salt okunur bağlayın ve `DOCKER_CONFIG` değerini konteyner içindeki dizine ayarlayın:
+
+```bash
+docker run --rm \
+  -v /path/to/docker-config:/config/docker:ro \
+  -e DOCKER_CONFIG=/config/docker \
+  ghcr.io/hodetech/leakwatch:latest \
+  scan image registry.example.com/my-app:v2.3.0
+```
 
 ## Yapılandırma dosyası geçirme
 
