@@ -25,7 +25,7 @@ leakwatch version
 ```
 
 ```text
-leakwatch 1.8.4 (commit: 1a2b3c4, built: 2026-12-11T12:00:00Z)
+leakwatch 1.8.4 (commit: 1a2b3c4, built: 2026-12-12T12:00:00Z)
 ```
 
 ## `leakwatch init`

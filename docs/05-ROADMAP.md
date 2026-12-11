@@ -26,7 +26,7 @@
 | Phase 8.5 — GitHub Marketplace Action & Distribution | Completed | `v1.6.0` | 2026-05-25 |
 | Review Remediation Release | Released | `v1.7.0` | 2026-07-20 |
 | Phase 9 — Detection Accuracy & FP Reduction | Completed | `v1.8.0` | 2026-08-11 |
-| Security Maintenance Release | Released | `v1.8.4` | 2026-12-11 |
+| Security Maintenance Release | Released | `v1.8.4` | 2026-12-12 |
 | Phase 10 — Detector Library Expansion | Planned | `v1.9.0` | — |
 | Phase 11 — Verification Depth & Credential Impact | Planned | `v1.10.0` | — |
 | Phase 12 — Source Expansion (Confluence/Jira, org-scale) | Planned | `v1.11.0` | — |
@@ -832,7 +832,7 @@ Source packages (no formal standard, but visible gaps):
 | `v1.8.1` | Maintenance | Go 1.27.3 toolchain, patched dependencies, release-pipeline hardening | 2026-11-06 |
 | `v1.8.2` | Maintenance | Go 1.27.4 toolchain, zstd decoder fix, current dependencies and release-pipeline actions | 2026-11-12 |
 | `v1.8.3` | Maintenance | Signed multi-arch images, corrected install instructions, Node 24 artifact actions | 2026-11-12 |
-| `v1.8.4` | Maintenance | Patched Go and network dependencies, bounded AWS verification, refreshed tooling | 2026-12-11 |
+| `v1.8.4` | Maintenance | Patched Go and network dependencies, bounded AWS verification, refreshed tooling | 2026-12-12 |
 | `v1.9.0` | Phase 10 | Detector library expansion | — |
 | `v1.10.0` | Phase 11 | Verification depth & credential impact | — |
 | `v1.11.0` | Phase 12 | Source expansion (Confluence/Jira, org-scale) | — |

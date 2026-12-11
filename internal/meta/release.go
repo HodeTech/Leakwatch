@@ -7,5 +7,5 @@ const (
 	ReleaseVersion = "v1.8.4"
 
 	// ReleaseDate is the publication date of ReleaseVersion (ISO 8601).
-	ReleaseDate = "2026-12-11"
+	ReleaseDate = "2026-12-12"
 )
