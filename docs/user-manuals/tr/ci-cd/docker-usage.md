@@ -67,7 +67,7 @@ docker run --rm \
   scan image registry.example.com/my-app:v2.3.0
 ```
 
-Özel kayıt defteri için, kayıt defterine ait bir `auths` girdisi içeren ayrı bir Docker `config.json` dosyası hazırlayın. Sürüm imajı Docker kimlik bilgisi yardımcılarını veya bunların depolarını içermez; bu nedenle tek başına `credsStore` ya da kayıt defterine özel bir `credHelpers` girdisi yeterli değildir. Bu dosyayı gizli bilgi olarak koruyun: erişimi sınırlandırın ve dosyayı depoya eklemeyin.
+Özel kayıt defteri için, kayıt defterine ait bir `auths` girdisi içeren ayrı bir Docker `config.json` dosyası hazırlayın. Bu özel yapılandırmadan `credsStore` ayarını ve bu kayıt defterine ait `credHelpers` girdisini çıkarın: bunlar `auths` girdisine göre önceliklidir ve sürüm imajı Docker kimlik bilgisi yardımcılarını veya bunların depolarını içermez. Bu dosyayı gizli bilgi olarak koruyun: erişimi sınırlandırın ve dosyayı depoya eklemeyin.
 
 Uygun ana makine/konteyner UID eşlemesi ve kısıtlı izinler kullanarak dizinin ve `config.json` dosyasının imajdaki root olmayan `leakwatch` kullanıcısı tarafından okunabilmesini sağlayın. Dizini salt okunur bağlayın ve `DOCKER_CONFIG` değerini konteyner içindeki dizine ayarlayın:
 

@@ -67,7 +67,7 @@ docker run --rm \
   scan image registry.example.com/my-app:v2.3.0
 ```
 
-For a private registry, prepare a dedicated Docker `config.json` with an `auths` entry for the registry. The release image does not include Docker credential helpers or their stores, so a `credsStore` or registry-specific `credHelpers` entry alone is insufficient. Treat this file as a secret: restrict access and do not commit it.
+For a private registry, prepare a dedicated Docker `config.json` with an `auths` entry for the registry. Omit `credsStore` and any `credHelpers` entry for that registry from this dedicated config: they take precedence over `auths`, and the release image does not include Docker credential helpers or their stores. Treat this file as a secret: restrict access and do not commit it.
 
 Make the directory and `config.json` readable by the image’s non-root `leakwatch` user, using the appropriate host/container UID mapping and restrictive permissions. Mount the directory read-only and point `DOCKER_CONFIG` at the mounted directory:
 
