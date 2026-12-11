@@ -12,7 +12,7 @@
 
 | Tool | Minimum Version | Purpose |
 |------|-----------------|---------|
-| Go | 1.27.4+ | Primary programming language |
+| Go | 1.27.5+ | Primary programming language |
 | Git | 2.30+ | Version control |
 | golangci-lint | 2.13+ | Static analysis and linting (2.13 is the first release that supports Go 1.27) |
 | goreleaser | 2.0+ | Build and release automation |

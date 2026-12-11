@@ -79,14 +79,7 @@ func (v *Verifier) verify(
 
 	client := v.client
 	if client == nil {
-		client = sts.New(sts.Options{
-			Region: "us-east-1",
-			Credentials: credentials.NewStaticCredentialsProvider(
-				string(raw.Raw),
-				string(raw.RawV2),
-				"",
-			),
-		})
+		client = newSTSClient(raw)
 	}
 	if gate != nil {
 		if rejection := gate(); rejection != nil {
@@ -139,6 +132,21 @@ func (v *Verifier) verify(
 		Message:   "AWS credentials are active",
 		ExtraData: extra,
 	}
+}
+
+func newSTSClient(raw detector.RawFinding, options ...func(*sts.Options)) *sts.Client {
+	config := sts.Options{
+		Region: "us-east-1",
+		Credentials: credentials.NewStaticCredentialsProvider(
+			string(raw.Raw), string(raw.RawV2), "",
+		),
+	}
+	for _, option := range options {
+		option(&config)
+	}
+	// The gate admits one provider request, so SDK retries must not bypass it.
+	config.Retryer = aws.NopRetryer{}
+	return sts.New(config)
 }
 
 // authErrorCodes is the set of STS/IAM error codes that prove the access key
