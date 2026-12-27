@@ -423,7 +423,7 @@ The Leakwatch Docker image uses a multi-stage build:
 | Stage | Image | Purpose |
 |-------|-------|---------|
 | Builder | `golang:1.27-alpine` | Compiles the Go binary with `CGO_ENABLED=0` |
-| Runtime | `alpine:3.24` | Minimal runtime with `ca-certificates` only (no `git` binary; go-git is pure Go, see ADR-0003) |
+| Runtime | `alpine:3.25` | Minimal runtime with `ca-certificates` only (no `git` binary; go-git is pure Go, see ADR-0003) |
 
 ### Security Features
 
